@@ -20,13 +20,12 @@
     "cheat",
     "interface"
   ],
-  "dependencies": [
-    {
-      "id": "geode.node-ids",
+  "dependencies": {
+    "geode.node-ids": {
       "version": ">=1.14.0",
       "importance": "required"
     }
-  ],
+  },
   "settings": {
     "ui-mode": {
       "name": "UI Renderer Mode",
