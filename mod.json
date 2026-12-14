@@ -1,0 +1,50 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091",
+    "mac": "2.2091",
+    "ios": "2.2091"
+  },
+  "id": "eclipse.vip.menu",
+  "name": "Eclipse VIP Menu",
+  "version": "v1.10.2",
+  "developer": "EclipseVIP",
+  "description": "Free VIP Geometry Dash mod menu (Mega Hack alternative) featuring Noclip, Hitboxes, Trajectory, Solid Wave Trail, Physics Bypass, Replay Bot GDR2, StartPos Switcher, RIFT Labels & Themes.",
+  "about": "about.md",
+  "repository": "https://github.com/your-name/eclipse-vip-menu",
+  "tags": [
+    "universal",
+    "offline",
+    "utility",
+    "cheat",
+    "interface"
+  ],
+  "dependencies": [
+    {
+      "id": "geode.node-ids",
+      "version": ">=1.14.0",
+      "importance": "required"
+    }
+  ],
+  "settings": {
+    "ui-mode": {
+      "name": "UI Renderer Mode",
+      "description": "imgui-tabbed, cocos-mobile, or compact-dock",
+      "type": "string",
+      "default": "imgui-tabbed"
+    },
+    "theme": {
+      "name": "Menu Theme",
+      "description": "obsidian, catppuccin-macchiato, gruvbox, openhack, megahack-crimson",
+      "type": "string",
+      "default": "obsidian"
+    },
+    "menu-keybind": {
+      "name": "Menu Keybind",
+      "description": "Key to toggle the Eclipse VIP Menu overlay.",
+      "type": "string",
+      "default": "Tab"
+    }
+  }
+}

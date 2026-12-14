@@ -1,0 +1,52 @@
+#include <Geode/Geode.hpp>
+#include <Geode/modify/PlayLayer.hpp>
+#include <Geode/modify/GJBaseGameLayer.hpp>
+#include "../config/ThemeManager.hpp"
+
+using namespace geode::prelude;
+
+class $modify(EclipsePlayLayer, PlayLayer) {
+    struct Fields {
+        int noclipDeaths = 0;
+        int totalFrames = 0;
+        int deathFrames = 0;
+        size_t startPosIndex = 0;
+        bool safeModeTriggered = false;
+    };
+
+    void destroyPlayer(PlayerObject* player, GameObject* obj) {
+        auto& cfg = eclipse::ConfigStore::get();
+        if (cfg.getBool("noclip", false)) {
+            m_fields->noclipDeaths++;
+            m_fields->deathFrames++;
+            if (m_fields->noclipDeaths > 0 && cfg.getBool("autoSafeMode", true)) {
+                m_fields->safeModeTriggered = true;
+            }
+            int limit = cfg.getInt("noclipDeathLimit", 0);
+            if (limit > 0 && m_fields->noclipDeaths >= limit) {
+                resetLevel();
+                return;
+            }
+            return;
+        }
+        PlayLayer::destroyPlayer(player, obj);
+    }
+
+    void updateProgressbar() {
+        PlayLayer::updateProgressbar();
+        if (!eclipse::ConfigStore::get().getBool("accuratePercentage", true)) return;
+        float percent = std::floor(this->getCurrentPercent() * 100.f) / 100.f;
+        if (m_percentageLabel) {
+            m_percentageLabel->setString(fmt::format("{:.2f}%", percent).c_str());
+        }
+    }
+
+    void levelComplete() {
+        auto& cfg = eclipse::ConfigStore::get();
+        if (m_fields->safeModeTriggered || cfg.getBool("safeMode", false)) {
+            log::info("[Eclipse] Safe Mode blocked level completion save.");
+            return;
+        }
+        PlayLayer::levelComplete();
+    }
+};

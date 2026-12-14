@@ -1,0 +1,33 @@
+name: Build Eclipse VIP Menu
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Android64
+            os: ubuntu-latest
+          - platform: Android32
+            os: ubuntu-latest
+          - platform: Win64
+            os: windows-latest
+          - platform: MacOS
+            os: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk-version: "6.1.0"
+          platform: ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eclipse.vip.menu-${{ matrix.platform }}
+          path: build/*.geode
