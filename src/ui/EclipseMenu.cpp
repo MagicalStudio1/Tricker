@@ -28,7 +28,9 @@ protected:
     CCLabelBMFont* m_speedLabel = nullptr;
 
     bool init() override {
-        if (!CCLayerColor::init({0, 0, 0, 150})) return false;
+        if (!CCLayerColor::init()) return false;
+        this->setColor({0, 0, 0});
+        this->setOpacity(150);
         this->setTag(kMenuTag);
         this->setTouchEnabled(true);
         this->setTouchMode(kCCTouchesOneByOne);
