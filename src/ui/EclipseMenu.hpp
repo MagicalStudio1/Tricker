@@ -5,9 +5,9 @@ namespace eclipse {
     class EclipseMenu {
     public:
         static EclipseMenu& get() { static EclipseMenu inst; return inst; }
-        void attachFloatingButton(cocos2d::CCLayer* layer) {
-            // Responsive floating button respects Show in Editor & screen bounds
-            (void)layer;
-        }
+        // Adds the floating "Eclipse" button to a layer; tapping it opens the menu.
+        void attachFloatingButton(cocos2d::CCLayer* layer);
+        // Opens the hack menu on the running scene.
+        void open();
     };
 }
