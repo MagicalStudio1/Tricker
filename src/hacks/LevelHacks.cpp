@@ -33,6 +33,14 @@ class $modify(EclipsePlayLayer, PlayLayer) {
         PlayLayer::destroyPlayer(player, obj);
     }
 
+    void postUpdate(float dt) {
+        PlayLayer::postUpdate(dt);
+        if (eclipse::ConfigStore::get().getBool("showHitboxes", true)) {
+            m_isDebugDrawEnabled = true;
+            this->updateDebugDraw();
+        }
+    }
+
     void updateProgressbar() {
         PlayLayer::updateProgressbar();
         if (!eclipse::ConfigStore::get().getBool("accuratePercentage", true)) return;
