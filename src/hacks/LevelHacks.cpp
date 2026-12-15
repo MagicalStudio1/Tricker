@@ -33,12 +33,46 @@ class $modify(EclipsePlayLayer, PlayLayer) {
         PlayLayer::destroyPlayer(player, obj);
     }
 
+    void setupHasCompleted() {
+        PlayLayer::setupHasCompleted();
+        if (eclipse::ConfigStore::get().getBool("autoPractice", false)) {
+            this->togglePracticeMode(true);
+        }
+    }
+
     void postUpdate(float dt) {
         PlayLayer::postUpdate(dt);
+        auto& c = eclipse::ConfigStore::get();
+        if (m_attemptLabel) m_attemptLabel->setVisible(!c.getBool("hideAttempts", false));
+        if (m_player1) m_player1->setVisible(!c.getBool("hidePlayer", false));
+        if (m_player2) m_player2->setVisible(!c.getBool("hidePlayer", false));
+        this->updateCheatIndicator();
         if (eclipse::ConfigStore::get().getBool("showHitboxes", true)) {
             m_isDebugDrawEnabled = true;
             this->updateDebugDraw();
         }
+    }
+
+    void updateCheatIndicator() {
+        constexpr int kDotTag = 0xC4EA7;
+        auto& c = eclipse::ConfigStore::get();
+        auto dot = static_cast<CCLabelBMFont*>(this->getChildByTag(kDotTag));
+        if (!c.getBool("cheatIndicator", true)) {
+            if (dot) dot->setVisible(false);
+            return;
+        }
+        if (!dot) {
+            dot = CCLabelBMFont::create(".", "bigFont.fnt");
+            dot->setTag(kDotTag);
+            dot->setScale(1.2f);
+            dot->setPosition(8.f, CCDirector::get()->getWinSize().height - 8.f);
+            this->addChild(dot, 1000);
+        }
+        dot->setVisible(true);
+        bool cheating = c.getBool("noclip", false) || c.getBool("jumpHack", false)
+            || std::abs(c.getFloat("speedhack", 1.f) - 1.f) > 0.001f
+            || c.getBool("safeMode", false);
+        dot->setColor(cheating ? ccColor3B{255, 60, 60} : ccColor3B{60, 255, 60});
     }
 
     void updateProgressbar() {

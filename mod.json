@@ -141,6 +141,30 @@
       "default": 0,
       "min": 0,
       "max": 100000
+    },
+    "hide-attempts": {
+      "name": "Hide Attempts",
+      "description": "Hide the attempts label in levels.",
+      "type": "bool",
+      "default": false
+    },
+    "hide-player": {
+      "name": "Hide Player",
+      "description": "Hide the player icon.",
+      "type": "bool",
+      "default": false
+    },
+    "auto-practice": {
+      "name": "Auto Practice Mode",
+      "description": "Enter practice mode when a level starts.",
+      "type": "bool",
+      "default": false
+    },
+    "cheat-indicator": {
+      "name": "Cheat Indicator",
+      "description": "Show a dot that turns red while cheats are active.",
+      "type": "bool",
+      "default": true
     }
   }
 }
