@@ -1,4 +1,5 @@
 #include <Geode/Geode.hpp>
+#include <cmath>
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
 #include "../config/ThemeManager.hpp"

@@ -44,6 +44,106 @@
       "description": "Key to toggle the Eclipse VIP Menu overlay.",
       "type": "string",
       "default": "Tab"
+    },
+    "noclip": {
+      "name": "Noclip",
+      "description": "Do not die on collision.",
+      "type": "bool",
+      "default": false
+    },
+    "show-hitboxes": {
+      "name": "Show Hitboxes",
+      "description": "Draw hitboxes.",
+      "type": "bool",
+      "default": true
+    },
+    "show-trajectory": {
+      "name": "Show Trajectory",
+      "description": "Draw player trajectory.",
+      "type": "bool",
+      "default": true
+    },
+    "solid-wave-trail": {
+      "name": "Solid Wave Trail",
+      "description": "Render the wave trail solid.",
+      "type": "bool",
+      "default": true
+    },
+    "wave-trail-pulse": {
+      "name": "Wave Trail Pulse",
+      "description": "Pulse the wave trail size.",
+      "type": "bool",
+      "default": false
+    },
+    "startpos-switcher": {
+      "name": "StartPos Switcher",
+      "description": "Switch start positions in-level.",
+      "type": "bool",
+      "default": true
+    },
+    "no-short-numbers": {
+      "name": "No Short Numbers",
+      "description": "Show full numbers in labels.",
+      "type": "bool",
+      "default": false
+    },
+    "show-total-attempts": {
+      "name": "Show Total Attempts",
+      "description": "Show total attempts label.",
+      "type": "bool",
+      "default": true
+    },
+    "auto-safe-mode": {
+      "name": "Auto Safe Mode",
+      "description": "Block level completion saving after a noclip death.",
+      "type": "bool",
+      "default": true
+    },
+    "safe-mode": {
+      "name": "Safe Mode",
+      "description": "Never save level completion.",
+      "type": "bool",
+      "default": false
+    },
+    "icon-bypass": {
+      "name": "Icon Bypass",
+      "description": "Unlock all icons and colors.",
+      "type": "bool",
+      "default": true
+    },
+    "copy-hack": {
+      "name": "Copy Hack",
+      "description": "Allow copying levels without password.",
+      "type": "bool",
+      "default": true
+    },
+    "jump-hack": {
+      "name": "Jump Hack",
+      "description": "Allow jumping in mid-air.",
+      "type": "bool",
+      "default": false
+    },
+    "accurate-percentage": {
+      "name": "Accurate Percentage",
+      "description": "Show percentage with 2 decimals.",
+      "type": "bool",
+      "default": true
+    },
+    "speedhack": {
+      "name": "Speedhack",
+      "description": "Game speed multiplier.",
+      "type": "float",
+      "default": 1.0,
+      "min": 0.05,
+      "max": 10.0
+    },
+    "noclip-death-limit": {
+      "name": "Noclip Death Limit",
+      "description": "Reset the level after this many noclip deaths (0 = off).",
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 100000
     }
   }
 }
