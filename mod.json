@@ -165,6 +165,28 @@
       "description": "Show a dot that turns red while cheats are active.",
       "type": "bool",
       "default": true
+    },
+    "reduce-objects": {
+      "name": "Reduce Objects",
+      "description": "In levels with many objects, do not draw decoration objects to reduce lag. Gameplay objects are never hidden.",
+      "type": "bool",
+      "default": false
+    },
+    "reduce-objects-level": {
+      "name": "Reduce Objects Strength",
+      "description": "1 = only high-detail decorations, 2 = all decorations.",
+      "type": "int",
+      "default": 1,
+      "min": 1,
+      "max": 2
+    },
+    "reduce-objects-threshold": {
+      "name": "Reduce Objects Threshold",
+      "description": "Only reduce in levels with at least this many objects (0 = always).",
+      "type": "int",
+      "default": 10000,
+      "min": 0,
+      "max": 500000
     }
   }
 }

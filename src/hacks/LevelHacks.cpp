@@ -3,6 +3,7 @@
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
 #include "../config/ThemeManager.hpp"
+#include "ObjectReducer.hpp"
 
 using namespace geode::prelude;
 
@@ -42,6 +43,7 @@ class $modify(EclipsePlayLayer, PlayLayer) {
 
     void postUpdate(float dt) {
         PlayLayer::postUpdate(dt);
+        eclipse::reducer::refresh(this);
         auto& c = eclipse::ConfigStore::get();
         if (m_attemptLabel) m_attemptLabel->setVisible(!c.getBool("hideAttempts", false));
         if (m_player1) m_player1->setVisible(!c.getBool("hidePlayer", false));

@@ -1,4 +1,5 @@
 #include "EclipseMenu.hpp"
+#include <map>
 
 using namespace geode::prelude;
 
@@ -21,16 +22,23 @@ namespace {
         {"show-total-attempts", "Total Attempts", 1},
         {"accurate-percentage", "Accurate %", 2},
         {"auto-practice", "Auto Practice Mode", 2},
+        {"reduce-objects", "Reduce Objects", 2},
         {"startpos-switcher", "StartPos Switcher", 2},
         {"icon-bypass", "Icon Bypass", 3},
         {"copy-hack", "Copy Hack", 3},
+    };
+    struct Stepper { const char* id; const char* label; double step, min, max; bool isInt; int cat; };
+    const Stepper kSteppers[] = {
+        {"speedhack", "Speed", 0.1, 0.05, 10.0, false, 0},
+        {"reduce-objects-level", "Reduce Strength", 1, 1, 2, true, 2},
+        {"reduce-objects-threshold", "Reduce From", 5000, 0, 500000, true, 2},
     };
     constexpr int kMenuTag = 0xEC11;
 }
 
 class EclipseMenuLayer : public CCLayerColor {
 protected:
-    CCLabelBMFont* m_speedLabel = nullptr;
+    std::map<int, CCLabelBMFont*> m_stepLabels;
     CCNode* m_content = nullptr;
     CCMenu* m_tabMenu = nullptr;
     int m_cat = 0;
@@ -83,7 +91,7 @@ protected:
 
     void buildPage() {
         if (m_content) m_content->removeFromParentAndCleanup(true);
-        m_speedLabel = nullptr;
+        m_stepLabels.clear();
         m_content = CCNode::create();
         this->addChild(m_content);
 
@@ -117,39 +125,57 @@ protected:
             m_content->addChild(label);
         }
 
-        if (m_cat == 0) {
-            float sy = win.height / 2 - 70.f;
+        m_stepLabels.clear();
+        float sy = win.height / 2 - 55.f;
+        for (int i = 0; i < static_cast<int>(std::size(kSteppers)); i++) {
+            if (kSteppers[i].cat != m_cat) continue;
             auto minus = CCMenuItemSpriteExtra::create(
                 ButtonSprite::create("-", 30, true, "bigFont.fnt", "GJ_button_04.png", 30.f, 0.6f),
-                this, menu_selector(EclipseMenuLayer::onSpeedDown));
+                this, menu_selector(EclipseMenuLayer::onStep));
+            minus->setTag(i * 2);
             minus->setPosition(win.width / 2 - 60.f, sy);
             menu->addChild(minus);
             auto plus = CCMenuItemSpriteExtra::create(
                 ButtonSprite::create("+", 30, true, "bigFont.fnt", "GJ_button_04.png", 30.f, 0.6f),
-                this, menu_selector(EclipseMenuLayer::onSpeedUp));
+                this, menu_selector(EclipseMenuLayer::onStep));
+            plus->setTag(i * 2 + 1);
             plus->setPosition(win.width / 2 + 160.f, sy);
             menu->addChild(plus);
-            m_speedLabel = CCLabelBMFont::create("", "bigFont.fnt");
-            m_speedLabel->setScale(0.5f);
-            m_speedLabel->setPosition(win.width / 2 + 50.f, sy);
-            m_content->addChild(m_speedLabel);
-            this->refreshSpeed();
+            auto lbl = CCLabelBMFont::create("", "bigFont.fnt");
+            lbl->setScale(0.4f);
+            lbl->setPosition(win.width / 2 + 50.f, sy);
+            m_content->addChild(lbl);
+            m_stepLabels[i] = lbl;
+            this->refreshStep(i);
+            sy -= 32.f;
         }
     }
 
-    void refreshSpeed() {
-        if (!m_speedLabel) return;
-        m_speedLabel->setString(fmt::format("Speed: {:.2f}x",
-            Mod::get()->getSettingValue<double>("speedhack")).c_str());
-    }
-    void addSpeed(double d) {
+    void refreshStep(int i) {
+        auto it = m_stepLabels.find(i);
+        if (it == m_stepLabels.end()) return;
+        auto& st = kSteppers[i];
         auto mod = Mod::get();
-        double v = std::clamp(mod->getSettingValue<double>("speedhack") + d, 0.05, 10.0);
-        mod->setSettingValue<double>("speedhack", std::round(v * 100.0) / 100.0);
-        this->refreshSpeed();
+        std::string txt = st.isInt
+            ? fmt::format("{}: {}", st.label, mod->getSettingValue<int64_t>(st.id))
+            : fmt::format("{}: {:.2f}x", st.label, mod->getSettingValue<double>(st.id));
+        it->second->setString(txt.c_str());
     }
-    void onSpeedDown(CCObject*) { addSpeed(-0.1); }
-    void onSpeedUp(CCObject*) { addSpeed(0.1); }
+    void onStep(CCObject* sender) {
+        int tag = static_cast<CCNode*>(sender)->getTag();
+        int i = tag / 2;
+        double dir = (tag % 2) ? 1.0 : -1.0;
+        auto& st = kSteppers[i];
+        auto mod = Mod::get();
+        if (st.isInt) {
+            double v = std::clamp(static_cast<double>(mod->getSettingValue<int64_t>(st.id)) + dir * st.step, st.min, st.max);
+            mod->setSettingValue<int64_t>(st.id, static_cast<int64_t>(v));
+        } else {
+            double v = std::clamp(mod->getSettingValue<double>(st.id) + dir * st.step, st.min, st.max);
+            mod->setSettingValue<double>(st.id, std::round(v * 100.0) / 100.0);
+        }
+        this->refreshStep(i);
+    }
 
     void onTab(CCObject* sender) {
         m_cat = static_cast<CCNode*>(sender)->getTag();
