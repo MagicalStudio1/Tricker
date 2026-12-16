@@ -27,6 +27,6 @@ namespace eclipse::reducer {
         auto& st = state();
         if (!st.active || !PlayLayer::get()) return false;
         if (obj->m_objectType != GameObjectType::Decoration) return false;
-        return st.strength >= 2 || obj->m_highDetail;
+        return st.strength >= 2 || obj->m_isHighDetail;
     }
 }
